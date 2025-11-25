@@ -19,11 +19,30 @@ class Student():
         else:
             return 'Ошибка'
 
+    def __str__(self):
+        all_grades = []
+        for grades_list in self.grades.values():
+            all_grades.extend(grades_list)
+
+        avg_grade = sum(all_grades) / len(all_grades) if all_grades else 0
+
+        courses_in_progress_str = ', '.join(self.courses_in_progress)
+        finished_courses_str = ', '.join(self.finished_courses)
+
+        return (f"Имя: {self.name}\n"
+                f"Фамилия: {self.surname}\n"
+                f"Средняя оценка за домашние задания: {avg_grade}\n"
+                f"Курсы в процессе изучения: {courses_in_progress_str}\n"
+                f"Завершенные курсы: {finished_courses_str}")
+
 class Mentor():
     def __init__(self, name, surname):
         self.name = name
         self.surname = surname
         self.courses_attached = []
+
+    def __str__(self):
+        return f'Имя: {self.name}\nФамилия: {self.surname}'
 
 class Lecturer(Mentor):
     def __init__(self, name, surname):
@@ -31,6 +50,19 @@ class Lecturer(Mentor):
         self.surname = surname
         self.courses_attached = []
         self.grades = {}
+
+    def __str__(self):
+        all_grades = []
+        for grades_list in self.grades.values():
+            all_grades.extend(grades_list)
+
+        avg_grade = sum(all_grades) / len(all_grades) if all_grades else 0
+
+        return (f"Имя: {self.name}\n"
+                f"Фамилия: {self.surname}\n"
+                f"Средняя оценка за лекции: {avg_grade}")
+
+
 
 class Reviewer(Mentor):
     def __init__(self, name, surname):
@@ -47,17 +79,20 @@ class Reviewer(Mentor):
         else:
             return 'Ошибка'
 
-lecturer = Lecturer('Иван', 'Иванов')
-reviewer = Reviewer('Пётр', 'Петров')
-student = Student('Алёхина', 'Ольга', 'Ж')
+    def __str__(self):
+        return f"Имя: {self.name}\nФамилия: {self.surname}"
 
-student.courses_in_progress += ['Python', 'Java']
-lecturer.courses_attached += ['Python', 'C++']
-reviewer.courses_attached += ['Python', 'C++']
-
-print(student.rate_lecture(lecturer, 'Python', 7))   # None
-print(student.rate_lecture(lecturer, 'Java', 8))     # Ошибка
-print(student.rate_lecture(lecturer, 'С++', 8))      # Ошибка
-print(student.rate_lecture(reviewer, 'Python', 6))   # Ошибка
-
-print(lecturer.grades)
+some_student = Student('Ruoy', 'Eman', 'male')
+some_student.courses_in_progress += ['Python', 'Git']
+some_student.finished_courses += ['Введение в программирование']
+some_student.grades['Python'] = [10, 9, 10]
+some_student.grades['Git'] = [10, 10, 9]
+some_lecturer = Lecturer('Some', 'Buddy')
+some_lecturer.courses_attached += ['Python']
+some_lecturer.grades['Python'] = [10, 9.8, 10]
+some_reviewer = Reviewer('Some', 'Buddy')
+print(some_student)
+print()
+print(some_lecturer)
+print()
+print(some_student)
