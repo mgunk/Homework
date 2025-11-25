@@ -46,30 +46,15 @@ class Student():
             return NotImplemented
         return self.get_average_grade() < other.get_average_grade()
 
-    def __le__(self, other):
-        if not isinstance(other, Student):
-            return NotImplemented
-        return self.get_average_grade() <= other.get_average_grade()
-
     def __eq__(self, other):
         if not isinstance(other, Student):
             return NotImplemented
         return self.get_average_grade() == other.get_average_grade()
 
-    def __ne__(self, other):
-        if not isinstance(other, Student):
-            return NotImplemented
-        return self.get_average_grade() != other.get_average_grade()
-
     def __gt__(self, other):
         if not isinstance(other, Student):
             return NotImplemented
         return self.get_average_grade() > other.get_average_grade()
-
-    def __ge__(self, other):
-        if not isinstance(other, Student):
-            return NotImplemented
-        return self.get_average_grade() >= other.get_average_grade()
 
 
 
@@ -111,30 +96,15 @@ class Lecturer(Mentor):
             return NotImplemented
         return self.get_average_grade() < other.get_average_grade()
 
-    def __le__(self, other):
-        if not isinstance(other, Lecturer):
-            return NotImplemented
-        return self.get_average_grade() <= other.get_average_grade()
-
     def __eq__(self, other):
         if not isinstance(other, Lecturer):
             return NotImplemented
         return self.get_average_grade() == other.get_average_grade()
 
-    def __ne__(self, other):
-        if not isinstance(other, Lecturer):
-            return NotImplemented
-        return self.get_average_grade() != other.get_average_grade()
-
     def __gt__(self, other):
         if not isinstance(other, Lecturer):
             return NotImplemented
         return self.get_average_grade() > other.get_average_grade()
-
-    def __ge__(self, other):
-        if not isinstance(other, Lecturer):
-            return NotImplemented
-        return self.get_average_grade() >= other.get_average_grade()
 
 
 
@@ -158,23 +128,103 @@ class Reviewer(Mentor):
 
 
 
-some_student = Student('Ruoy', 'Eman', 'male')
-some_student.courses_in_progress += ['Python', 'Git']
-some_student.finished_courses += ['Введение в программирование']
-some_student.grades['Python'] = [10, 9, 10]
-some_student.grades['Git'] = [10, 10, 9]
-another_student = Student('John', 'Doe', 'male')
-another_student.courses_in_progress += ['Python']
-another_student.grades['Python'] = [8, 7, 9]
-some_lecturer = Lecturer('Some', 'Buddy')
-some_lecturer.courses_attached += ['Python']
-some_lecturer.grades['Python'] = [10, 9.8, 10]
-another_lecturer = Lecturer('Jane', 'Smith')
-another_lecturer.courses_attached += ['Git']
-another_lecturer.grades['Git'] = [8, 8, 9]
-print(f"Средняя оценка {some_student.name}: {some_student.get_average_grade()}")
-print(f"Средняя оценка {another_student.name}: {another_student.get_average_grade()}")
-print(f"{some_student.name} > {another_student.name}: {some_student > another_student}")
-print(f"Средняя оценка {some_lecturer.name}: {some_lecturer.get_average_grade()}")
-print(f"Средняя оценка {another_lecturer.name}: {another_lecturer.get_average_grade()}")
-print(f"{some_lecturer.name} > {another_lecturer.name}: {some_lecturer > another_lecturer}")
+student_ivan = Student("Иван", "Иванов", "мужской")
+student_ivan.courses_in_progress = ["Python", "Git"]
+student_ivan.add_courses("Английский язык")
+
+student_maria = Student("Мария", "Петрова", "женский")
+student_maria.courses_in_progress = ["Python", "SQL"]
+student_maria.add_courses("Математика")
+
+reviewer_alexey = Reviewer("Алексей", "Смирнов")
+reviewer_alexey.courses_attached = ["Python"]
+
+reviewer_olga = Reviewer("Ольга", "Кузнецова")
+reviewer_olga.courses_attached = ["Git", "SQL"]
+
+lecturer_petr = Lecturer("Петр", "Сидоров")
+lecturer_petr.courses_attached = ["Python", "Git"]
+
+lecturer_anna = Lecturer("Анна", "Васильева")
+lecturer_anna.courses_attached = ["Python", "SQL"]
+
+reviewer_alexey.rate_hw(student_ivan, "Python", 10)
+reviewer_alexey.rate_hw(student_ivan, "Python", 9)
+reviewer_alexey.rate_hw(student_maria, "Python", 8)
+reviewer_alexey.rate_hw(student_maria, "Python", 10)
+
+reviewer_olga.rate_hw(student_ivan, "Git", 7)
+reviewer_olga.rate_hw(student_ivan, "Git", 8)
+reviewer_olga.rate_hw(student_maria, "SQL", 9)
+reviewer_olga.rate_hw(student_maria, "SQL", 9)
+
+student_ivan.rate_lecture(lecturer_petr, "Python", 10)
+student_ivan.rate_lecture(lecturer_petr, "Git", 9)
+student_ivan.rate_lecture(lecturer_anna, "Python", 8)
+
+student_maria.rate_lecture(lecturer_petr, "Python", 9)
+student_maria.rate_lecture(lecturer_anna, "Python", 10)
+student_maria.rate_lecture(lecturer_anna, "SQL", 9)
+
+#проверка метода расчета средней оценки
+print(f"Средняя оценка Ивана за ДЗ: {student_ivan.get_average_grade():.2f}")
+print(f"Средняя оценка Марии за ДЗ: {student_maria.get_average_grade():.2f}")
+print(f"Средняя оценка Петра за лекции: {lecturer_petr.get_average_grade():.2f}")
+print(f"Средняя оценка Анны за лекции: {lecturer_anna.get_average_grade():.2f}")
+
+#проверка операторов сравнения
+print(f"\nИван имеет большую среднюю оценку, чем Мария? {student_ivan > student_maria}")
+print(f"Петр имеет меньшую среднюю оценку, чем Анна? {lecturer_petr < lecturer_anna}")
+print(f"Иван равен Марии по средней оценке? {student_ivan == student_maria}")
+
+#проверка метода __str__
+print("\n--- Информация о студенте Иване ---")
+print(student_ivan)
+
+print("\n--- Информация о студенте Марии ---")
+print(student_maria)
+
+print("\n--- Информация о ревьюере Алексее ---")
+print(reviewer_alexey)
+
+print("\n--- Информация о ревьюере Ольге ---")
+print(reviewer_olga)
+
+print("\n--- Информация о лекторе Петре ---")
+print(lecturer_petr)
+
+print("\n--- Информация о лекторе Анне ---")
+print(lecturer_anna)
+
+#реализация дополнительных функций
+#cредняя оценка за домашние задания по курсу
+def calculate_avg_hw_grade(students_list, course_name):
+    all_hw_grades = []
+    for student in students_list:
+        if course_name in student.grades:
+            all_hw_grades.extend(student.grades[course_name])
+    if not all_hw_grades:
+        return f"По курсу {course_name} нет оценок за домашние задания."
+    return f"Средняя оценка за домашние задания по курсу {course_name}: {sum(all_hw_grades) / len(all_hw_grades):.2f}"
+
+print("\n--- Результаты расчета средних оценок ---")
+print(calculate_avg_hw_grade([student_ivan, student_maria], "Python"))
+print(calculate_avg_hw_grade([student_ivan, student_maria], "Git"))
+print(calculate_avg_hw_grade([student_ivan, student_maria], "SQL"))
+
+#средняя оценка за лекции по курсу
+def calculate_avg_lecture_grade(lecturers_list, course_name):
+    all_lecture_grades = []
+    for lecturer in lecturers_list:
+        if course_name in lecturer.grades:
+            all_lecture_grades.extend(lecturer.grades[course_name])
+    if not all_lecture_grades:
+        return f"По курсу {course_name} нет оценок за лекции."
+    return f"Средняя оценка за лекции по курсу {course_name}: {sum(all_lecture_grades) / len(all_lecture_grades):.2f}"
+
+print("\n" + calculate_avg_lecture_grade([lecturer_petr, lecturer_anna], "Python"))
+print(calculate_avg_lecture_grade([lecturer_petr, lecturer_anna], "Git"))
+print(calculate_avg_lecture_grade([lecturer_petr, lecturer_anna], "SQL"))
+
+
+
